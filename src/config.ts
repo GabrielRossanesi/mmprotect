@@ -25,12 +25,17 @@ const phone = whatsappNumber(import.meta.env.PUBLIC_WHATSAPP_NUMBER);
 
 export const company = {
   name: 'MM Protect Corretora de Seguros',
-  title: 'MM Protect | Corretora de Seguros Auto',
-  description: 'Proteja seu veículo com a MM Protect Corretora de Seguros. Conheça opções de seguro auto, entenda as coberturas e solicite sua cotação.',
+  title: 'MM Protect | Seguro Auto e Corretora de Seguros',
+  description: 'Encontre opções de seguro auto com a MM Protect Corretora de Seguros. Compare coberturas e solicite uma cotação personalizada para seu veículo.',
   whatsapp: phone,
   whatsappUrl: phone ? `https://wa.me/${phone}?text=${encodeURIComponent('Olá! Quero saber mais sobre seguro auto com a MM Protect.')}` : '',
   email: import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || '',
   privacyEmail: import.meta.env.PUBLIC_PRIVACY_EMAIL?.trim() || '',
+  local: {
+    serviceArea: import.meta.env.PUBLIC_SERVICE_AREA?.trim() || '',
+    openingHours: import.meta.env.PUBLIC_OPENING_HOURS?.trim() || '',
+    googleBusinessUrl: import.meta.env.PUBLIC_GOOGLE_BUSINESS_URL?.trim() || '',
+  },
   socials: [
     { label: 'Instagram', href: socialUrl(import.meta.env.PUBLIC_INSTAGRAM_URL, 'instagram.com') },
     { label: 'Facebook', href: socialUrl(import.meta.env.PUBLIC_FACEBOOK_URL, 'facebook.com') },

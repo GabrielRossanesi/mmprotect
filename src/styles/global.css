@@ -483,3 +483,77 @@ main [id], footer[id] { scroll-margin-top: calc(var(--header-height) + .75rem); 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
 }
+
+.insurers { padding-block: 1.5rem; background: #1c1916; color: #fff8ec; overflow: clip; }
+.insurers-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.insurers h2 { font: 500 .9375rem/1.5 var(--body); letter-spacing: 0; }
+.insurers-pause { min-height: 2.75rem; font-size: .875rem; }
+.insurer-window { margin-top: 1rem; overflow-x: auto; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.insurer-track { display: flex; width: max-content; }
+.insurer-group { display: flex; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: 0 clamp(2rem, 5vw, 5rem) 0 0; list-style: none; }
+.insurer-group li { display: grid; flex: 0 0 11rem; min-height: 3rem; place-items: center; }
+.insurer-group img { width: 11rem; height: 3rem; object-fit: contain; }
+.demo-wordmark { font: 500 1.75rem/1 var(--display); letter-spacing: -.04em; color: #e8c789; }
+.insurers[data-animated] .insurer-window { overflow: hidden; }
+.testimonials { background: var(--paper); }
+.review-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.review-heading h2 { max-width: 16ch; }
+.review-controls { display: flex; gap: .5rem; }
+.review-controls .icon-button { border: 1px solid #938c7e; font-size: 1.75rem; }
+.review-controls button:disabled { opacity: .45; }
+.review-track { position: relative; display: flex; gap: 1.5rem; padding: 0 0 1rem; overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.review-card { display: flex; flex-direction: column; flex: 0 0 100%; min-width: 0; padding: 1.5rem; border: 1px solid var(--line); scroll-snap-align: start; scroll-snap-stop: always; }
+.review-stars { color: var(--bronze); letter-spacing: .125em; line-height: 1; }
+.review-star { display: inline-block; }
+.review-card blockquote { margin: 1.5rem 0; flex: 1; }
+.review-author { display: flex; align-items: center; gap: .75rem; }
+.review-initials { display: grid; flex: 0 0 2.75rem; height: 2.75rem; place-items: center; background: #eee4d0; border-radius: 50%; color: #55462f; font-weight: 500; }
+.review-name { font-weight: 600; }
+.review-insurance, .review-meta, .review-position { font-size: .875rem; color: var(--muted); }
+.review-meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
+.review-position { margin-top: .5rem; }
+
+/* Motion enhancements keep all server-rendered content readable by default. */
+.journey, .quote { overflow: clip; }
+.hero-line-mask { display: block; overflow: clip; padding-block: .12em; margin-block: -.12em; }
+.hero-line { display: block; }
+.button { position: relative; isolation: isolate; overflow: hidden; }
+.button::before {
+  position: absolute; inset: 0; z-index: -1; content: '';
+  background: currentColor; opacity: .08; transform: scaleX(0);
+  transform-origin: left; transition: transform 240ms var(--ease);
+}
+.button:hover::before { transform: scaleX(1); }
+.coverage-item { transition: background-color 200ms var(--ease); }
+.coverage-item:not(.coverage-action):hover { background: #e8e1d4; }
+.field input, .field select { transition: border-color 180ms var(--ease), background-color 180ms var(--ease); }
+.field input:focus, .field select:focus { background-color: #fffdf7; border-color: var(--bronze); }
+.insurer-group li { opacity: .82; transition: opacity 220ms var(--ease); }
+.insurer-group li:hover, .insurer-window:focus-visible .insurer-group li { opacity: 1; }
+.faq-list details[open] > p { animation: faq-answer 240ms var(--ease); }
+@keyframes faq-answer { from { transform: translateY(-8px); } to { transform: translateY(0); } }
+.whatsapp-float svg { transition: transform 200ms var(--ease); }
+.whatsapp-float:hover svg { transform: translateY(-2px); }
+.hero-link, .text-link { transition: text-decoration-color 180ms var(--ease), color 180ms var(--ease); }
+.journey-list .journey-progress {
+  position: absolute; inset: 0 auto 0 0; padding: 0; margin: 0;
+  width: 2px; height: 100%; pointer-events: none;
+}
+.journey-list .journey-progress::before { display: none; }
+.journey-progress-fill { display: block; width: 100%; height: 100%; background: var(--bronze); transform-origin: top left; }
+.journey-list:not([data-motion]) .journey-progress { display: none; }
+.journey-list[data-motion] [data-step] .step-number { transition: color 220ms var(--ease), transform 220ms var(--ease); }
+.journey-list[data-motion] [data-step]:not(.step-active) .step-number { color: var(--muted); }
+.journey-list[data-motion] .step-active .step-number { color: var(--bronze); transform: translateX(4px); }
+@media (min-width: 768px) {
+  .journey-list .journey-progress { inset: 0 0 auto; width: 100%; height: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button::before, .whatsapp-float svg { transform: none !important; }
+  .faq-list details[open] > p { animation: none; }
+}
+@media (min-width: 768px) {
+  .insurers { min-height: 9.5rem; }
+  .review-card { flex-basis: calc((100% - 1.5rem) / 2); }
+}
+@media (min-width: 1100px) { .review-card { flex-basis: calc((100% - 3rem) / 3); } }

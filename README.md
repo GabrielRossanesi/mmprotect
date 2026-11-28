@@ -58,3 +58,29 @@ Para um deploy autorizado na Vercel, importe o projeto com preset **Astro**, bui
 - `src/scripts/` contém navegação, validação do formulário, mensuração e movimento.
 - `public/brand/` contém derivados do logotipo oficial de `image/`. `public/media/` contém fotografias ilustrativas geradas para o projeto, em AVIF e WebP.
 - `tests/` contém o teste automatizado. As capturas e os relatórios gerados pela validação ficam no diretório local `artifacts/`.
+
+## Seguradoras e avaliações
+
+Edite `src/data/trust.ts`. Uma seguradora aparece quando `active`, `commercialConfirmed` e `logoAuthorized` estão verdadeiros e `logo` aponta para um arquivo local em `public/`. Preencha `id`, `name`, `alt` e `order`. Obtenha o SVG oficial e a autorização de uso, confira a marca vigente e ajuste o espaço interno do arquivo sem deformar suas proporções. Os cadastros iniciais estão inativos. A Liberty não foi cadastrada como marca vigente.
+
+As avaliações reais usam `id`, `name`, `rating` (1 a 5), `text`, `insurance`, `active`, `verified` e `publicationAuthorized`. Os dois últimos campos documentam conferência da origem e autorização de publicação. Só ative após essa conferência. `date` usa AAAA-MM-DD e é opcional, assim como `source` e `sourceUrl` (HTTPS). A ausência de registros elegíveis oculta a seção.
+
+Os seis depoimentos e seis nomes de marcas fictícias estão em `src/data/trust-demo.ts`, importado apenas quando `import.meta.env.DEV` é verdadeiro e o cadastro real está vazio. A prévia gerada por `npm run preview` representa produção e oculta os exemplos. O build exclui o conteúdo dos exemplos. Para verificar essa proteção e as interações, rode `node --test tests/trust.test.mjs` com `QA_DEV_URL` apontando para o dev server e `QA_URL` para o build servido localmente.
+
+O carrossel usa rolagem nativa, toque, botões e teclas direcionais. A faixa usa GSAP, pausa com mouse, foco, botão, aba oculta ou seção fora da tela. Com movimento reduzido, a faixa fica estática e pode ser percorrida horizontalmente.
+
+A estrutura de avaliações pode receber um adaptador de Google Business Profile no futuro, com acesso autorizado e regras de atribuição, armazenamento e atualização revisadas conforme as políticas do serviço. Os registros atuais são editados manualmente.
+
+## Indexação e informações locais
+
+O dev server e os builds com `VERCEL_ENV=preview` geram `noindex`, robots bloqueado e sitemap vazio mesmo se houver uma origem cadastrada. Em produção, informe `PUBLIC_SITE_URL` com o domínio aprovado para habilitar canonical, sitemap e indexação. O site atual continua com a configuração comercial pendente.
+
+`PUBLIC_SERVICE_AREA`, `PUBLIC_OPENING_HOURS` e `PUBLIC_GOOGLE_BUSINESS_URL` reservam os dados para uma futura exibição local. Cadastre informações verificadas antes de incorporar região e horários à página e ao schema. O telefone, endereço e redes já usam os campos existentes.
+
+O evento `quote_cta_click` identifica a intenção de iniciar uma cotação, com `cta_location`. O formulário conserva `quote_form_start`, `quote_form_submit` e `whatsapp_click`. A solicitação recebida e o contrato dependem da confirmação do atendimento. Os eventos do site usam uma lista fixa de parâmetros e excluem o conteúdo dos campos pessoais.
+
+## Motion
+
+`src/scripts/schedule-motion.ts` inicia `hero-motion.ts` após as fontes e a imagem principal estarem prontas, com oportunidade para a pintura inicial. `motion.ts` carrega na primeira rolagem e concentra os recortes das seções, ScrollTriggers e a linha de progresso. `marquee-motion.ts` cuida da faixa. A preferência por movimento reduzido reverte os efeitos e restaura a leitura estática. O carregamento inicial com essa preferência dispensa os módulos de motion.
+
+Para validar a navegação animada e gerar capturas sequenciais, execute `node --test tests/motion.test.mjs` com `QA_DEV_URL` apontando para a prévia de desenvolvimento. O relatório da implementação está em `RELATORIO-MOTION.md`.

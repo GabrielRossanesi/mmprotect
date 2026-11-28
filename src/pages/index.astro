@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import QuoteForm from '../components/QuoteForm.astro';
+import Insurers from '../components/Insurers.astro';
+import Testimonials from '../components/Testimonials.astro';
 import Icon from '../components/Icon.astro';
 import { company } from '../config';
 import { coverages, faq, steps } from '../content';
@@ -13,21 +15,23 @@ import { coverages, faq, steps } from '../content';
       <img src="/media/hero-1440.webp" srcset="/media/hero-1024.webp 1024w, /media/hero-1440.webp 1440w, /media/hero-1672.webp 1672w" sizes="100vw" width="1672" height="941" alt="Carro grafite em uma estrada de montanha ao entardecer." fetchpriority="high" />
     </picture>
     <div class="container hero-inner">
-      <h1 id="hero-title">Compare opções de seguro auto</h1>
-      <p>Entenda coberturas, franquias e preços antes de contratar ou renovar.</p>
+      <h1 id="hero-title"><span class="hero-line-mask"><span class="hero-line">Seguro auto</span></span>{' '}<span class="hero-line-mask"><span class="hero-line">para proteger</span></span>{' '}<span class="hero-line-mask"><span class="hero-line">suas conquistas.</span></span></h1>
+      <p>Seu carro faz parte da sua rotina. Encontre opções de seguro para protegê-lo, com orientação sobre coberturas, franquias e limites.</p>
       <div class="hero-actions">
-        <a class="button button-gold" href="#cotacao" data-contact="hero">Cotar seguro auto</a>
+        <a class="button button-gold" href="#cotacao" data-contact="hero">Solicitar minha cotação</a>
         <a class="hero-link" href="#coberturas">Conheça as coberturas</a>
       </div>
     </div>
   </section>
+
+  <Insurers />
 
   <section class="section intro" id="seguro-auto" aria-labelledby="seguro-title">
     <div class="container intro-grid">
       <div class="intro-copy" data-reveal>
         <h2 id="seguro-title">Que riscos vale cobrir?</h2>
         <p>Uma colisão, um furto ou danos a terceiros podem pesar no orçamento. Pense nas despesas que você teria mais dificuldade para cobrir.</p>
-        <a class="text-link" href="#coberturas">Veja o que o seguro pode cobrir</a>
+        <a class="text-link" href="#coberturas">Entender as coberturas</a>
       </div>
       <figure class="intro-image">
         <img src="/media/detail-800.webp" srcset="/media/detail-480.webp 480w, /media/detail-800.webp 800w" sizes="(min-width: 1100px) 46vw, (min-width: 768px) 44vw, 92vw" width="800" height="620" loading="lazy" fetchpriority="low" decoding="async" alt="Detalhe da roda e da carroceria de um carro grafite na estrada." />
@@ -38,7 +42,7 @@ import { coverages, faq, steps } from '../content';
   <section class="section coverage" id="coberturas" aria-labelledby="coverage-title">
     <div class="container">
       <div class="section-heading" data-reveal>
-        <h2 id="coverage-title">O que o seguro auto pode cobrir</h2>
+        <h2 id="coverage-title">Coberturas para o seu carro</h2>
       </div>
       <ul class="coverage-grid" role="list">
         {coverages.map(({ title, description }) => (
@@ -48,7 +52,7 @@ import { coverages, faq, steps } from '../content';
           </li>
         ))}
         <li class="coverage-item coverage-action">
-          <a class="button button-dark" href="#cotacao" data-contact="coverage">Encontrar meu seguro</a>
+          <a class="button button-dark" href="#cotacao" data-contact="coverage">Cotar meu seguro auto</a>
         </li>
       </ul>
       <p class="coverage-note">Coberturas, serviços, limites e condições variam conforme a seguradora e a apólice contratada.</p>
@@ -66,12 +70,15 @@ import { coverages, faq, steps } from '../content';
     </div>
   </section>
 
+  <Testimonials />
+
   <section class="section journey" aria-labelledby="journey-title">
     <div class="container">
       <div class="section-heading" data-reveal>
         <h2 id="journey-title">Da cotação à contratação</h2>
       </div>
       <ol class="journey-list" role="list">
+        <li class="journey-progress" aria-hidden="true" role="presentation"><span class="journey-progress-fill"></span></li>
         {steps.map(({ title, description }, index) => (
           <li data-step>
             <span class="step-number" aria-hidden="true">{`0${index + 1}`}</span>

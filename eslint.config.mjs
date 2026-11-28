@@ -3,7 +3,7 @@ import astro from 'eslint-plugin-astro';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['.astro/**', 'dist/**', '.qa-configured/**', 'artifacts/**'] },
+  { ignores: ['.astro/**', 'dist/**', '.qa-*/**', 'artifacts/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs['flat/recommended'],

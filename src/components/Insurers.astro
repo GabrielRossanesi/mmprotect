@@ -1,0 +1,28 @@
+---
+import { insurers, publishedInsurers } from '../data/trust';
+let items = publishedInsurers(insurers);
+let demonstration = false;
+if (import.meta.env.DEV && !items.length) {
+  items = (await import('../data/trust-demo')).demoInsurers;
+  demonstration = true;
+}
+---
+{items.length > 0 && <section class="insurers" aria-labelledby="insurers-title" data-insurers>
+  <div class="container insurers-heading">
+    <h2 id="insurers-title">{demonstration ? 'Seguradoras de demonstração' : 'Opções entre diferentes seguradoras'}</h2>
+    <button type="button" class="text-button insurers-pause" data-marquee-pause aria-pressed="false" hidden>Pausar movimento</button>
+  </div>
+  <div class="insurer-window" tabindex="0" aria-label="Seguradoras" data-marquee-window>
+    <div class="insurer-track" data-marquee-track>
+      <ul class="insurer-group" role="list" data-marquee-group>
+        {items.map((item) => <li>
+          {item.logo ? <img src={item.logo} alt={item.alt} width="176" height="48" loading="lazy" /> : <span class="demo-wordmark">{item.name}</span>}
+        </li>)}
+      </ul>
+    </div>
+  </div>
+</section>}
+<script>
+  import { scheduleMarquee } from '../scripts/marquee';
+  scheduleMarquee();
+</script>

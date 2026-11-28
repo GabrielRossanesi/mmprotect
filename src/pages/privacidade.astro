@@ -24,7 +24,7 @@ const privacyContact = company.privacyEmail || company.email;
       )}
       <h2>Solicitações sobre seus dados</h2>
       {privacyContact ? (
-        <p>Para pedir informações ou exercer seus direitos relacionados aos dados pessoais, escreva para <a href={`mailto:${privacyContact}`}>${privacyContact}</a>.</p>
+        <p>Para pedir informações ou exercer seus direitos relacionados aos dados pessoais, escreva para <a href={`mailto:${privacyContact}`}>{privacyContact}</a>.</p>
       ) : company.whatsappUrl ? (
         <p>Para pedir informações sobre o tratamento de dados, entre em contato pelo <a href={company.whatsappUrl} data-whatsapp="privacy">WhatsApp oficial da MM Protect</a>.</p>
       ) : (

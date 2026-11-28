@@ -31,6 +31,27 @@ const schema = {
   ...(company.legal.cnpj && { taxID: company.legal.cnpj }),
   ...(company.legal.address && { address: company.legal.address }),
 };
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { ...schema, '@context': undefined, ...(Astro.site && { '@id': new URL('/#organization', Astro.site).href }) },
+    {
+      '@type': 'WebSite', name: company.name, inLanguage: 'pt-BR',
+      ...(Astro.site && { '@id': new URL('/#website', Astro.site).href, url: Astro.site.href, publisher: { '@id': new URL('/#organization', Astro.site).href } }),
+    },
+    {
+      '@type': 'WebPage', name: title, description, inLanguage: 'pt-BR',
+      ...(canonical && { '@id': canonical + '#webpage', url: canonical, isPartOf: { '@id': new URL('/#website', Astro.site).href } }),
+    },
+    ...(!home && canonical && !noindex ? [{
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: Astro.site?.href },
+        { '@type': 'ListItem', position: 2, name: 'Política de privacidade', item: canonical },
+      ],
+    }] : []),
+  ],
+};
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -61,7 +82,7 @@ const schema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {socialImage && <meta name="twitter:image" content={socialImage} />}
-    {home && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}
   </head>
   <body data-marketing={hasMarketing ? JSON.stringify(marketing) : undefined}>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>

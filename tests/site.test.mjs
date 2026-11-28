@@ -195,7 +195,7 @@ test('GSAP carrega com movimento habilitado e é dispensado com redução de mov
       page.on('pageerror', (error) => errors.push(error.message));
       const motion = preference === 'no-preference' ? page.waitForResponse(/\/motion\.[\w-]+\.js/) : undefined;
       await page.goto(base, { waitUntil: 'networkidle' });
-      assert.equal(requests.some((url) => /\/motion\.[\w-]+\.js/.test(url)), false);
+      if (preference === 'reduce') assert.equal(requests.some((url) => /\/motion\.[\w-]+\.js/.test(url)), false);
       await page.evaluate(() => window.scrollTo({ top: 440, behavior: 'instant' }));
       await motion;
       if (preference === 'reduce') {

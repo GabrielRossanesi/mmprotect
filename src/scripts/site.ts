@@ -45,7 +45,10 @@ export function initSite() {
   document.querySelectorAll<HTMLAnchorElement>('[data-contact], [data-whatsapp]').forEach((link) => {
     link.addEventListener('click', () => {
       if (link.dataset.whatsapp) track('whatsapp_click', { cta_location: link.dataset.whatsapp });
-      else track('contact_click', { cta_location: link.dataset.contact });
+      else {
+        const quote = link.pathname === '/' && link.hash === '#cotacao';
+        track(quote ? 'quote_cta_click' : 'contact_click', { cta_location: link.dataset.contact });
+      }
     });
   });
 

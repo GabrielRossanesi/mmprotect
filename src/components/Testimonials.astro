@@ -1,0 +1,37 @@
+---
+import { testimonials, publishedTestimonials } from '../data/trust';
+let items = publishedTestimonials(testimonials);
+if (import.meta.env.DEV && !items.length) {
+  items = (await import('../data/trust-demo')).demoTestimonials;
+}
+---
+{items.length > 0 && <section class="section testimonials" aria-labelledby="testimonials-title" data-testimonials>
+  <div class="container">
+    <div class="review-heading">
+      <h2 id="testimonials-title">Experiências de clientes</h2>
+      <div class="review-controls" hidden data-review-controls>
+        <button class="icon-button" type="button" aria-label="Avaliação anterior" data-review-prev>‹</button>
+        <button class="icon-button" type="button" aria-label="Próxima avaliação" data-review-next>›</button>
+      </div>
+    </div>
+    <ul class="review-track" role="list" tabindex="0" aria-label="Avaliações de clientes" data-review-track>
+      {items.map((item) => <li class="review-card">
+        <p class="review-stars"><span class="sr-only">{item.rating} de 5 estrelas</span><span aria-hidden="true">{Array.from({ length: 5 }, (_, index) => <span class="review-star">{index < item.rating ? '★' : '☆'}</span>)}</span></p>
+        <blockquote><p>{item.text}</p></blockquote>
+        <div class="review-author">
+          <span class="review-initials" aria-hidden="true">{item.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}</span>
+          <div><p class="review-name">{item.name}</p><p class="review-insurance">{item.insurance}</p></div>
+        </div>
+        {(item.date || item.source) && <p class="review-meta">
+          {item.date && <time datetime={item.date}>{new Date(item.date + 'T12:00:00Z').toLocaleDateString('pt-BR', { month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>}
+          {item.source && (item.sourceUrl && /^https:\/\//.test(item.sourceUrl) ? <a href={item.sourceUrl} rel="noopener noreferrer">{item.source}</a> : <span>{item.source}</span>)}
+        </p>}
+      </li>)}
+    </ul>
+    <p class="review-position" aria-live="polite" aria-atomic="true" data-review-position hidden></p>
+  </div>
+</section>}
+<script>
+  import { initReviews } from '../scripts/reviews';
+  initReviews();
+</script>

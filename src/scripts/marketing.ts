@@ -1,6 +1,6 @@
 type MarketingIds = { gtm: string; ga4: string; ads: string; meta: string };
 type Preferences = { analytics: boolean; ads: boolean };
-type EventName = 'whatsapp_click' | 'quote_form_start' | 'quote_form_submit' | 'contact_click' | 'coverage_view' | 'faq_open';
+type EventName = 'whatsapp_click' | 'quote_form_start' | 'quote_form_submit' | 'quote_cta_click' | 'contact_click' | 'coverage_view' | 'faq_open';
 type EventDetails = { cta_location?: string; lead_type?: string; faq_id?: string };
 type MetaQueue = {
   (...args: unknown[]): void;
