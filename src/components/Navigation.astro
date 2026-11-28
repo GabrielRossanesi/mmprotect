@@ -1,0 +1,13 @@
+---
+import { navigation } from '../config';
+
+interface Props {
+  variant: 'desktop' | 'mobile';
+}
+
+const { variant } = Astro.props;
+---
+<nav class={`${variant}-nav`} aria-label="Navegação principal" data-nav>
+  {navigation.map(({ label, id }) => <a href={`/#${id}`}>{label}</a>)}
+  <a class="button button-dark nav-quote" href="/#cotacao" data-contact="header">Solicitar cotação</a>
+</nav>

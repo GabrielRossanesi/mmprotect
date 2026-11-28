@@ -1,0 +1,9 @@
+# MM Protect Corretora de Seguros
+
+> Corretora de seguros com foco em cotação, contratação e renovação de seguro auto.
+
+- [Página inicial](/): serviços, opções de cobertura, etapas e perguntas frequentes.
+- [Cotação](/#cotacao): formulário que prepara uma mensagem para atendimento pelo WhatsApp.
+- [Política de privacidade](/privacidade/): funcionamento do formulário, mensuração e uso dos dados.
+
+Coberturas, serviços, limites e condições dependem da seguradora e da apólice contratada.

@@ -1,0 +1,43 @@
+---
+import { company, hasMarketing, navigation } from '../config';
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+
+const { legal } = company;
+---
+<footer class="site-footer" id="contato">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand"><Brand /></div>
+      <nav aria-label="Navegação do rodapé">
+        <h2>Navegação</h2>
+        {navigation.filter(({ id }) => id !== 'contato').map(({ label, id }) => <a href={`/#${id}`}>{label}</a>)}
+      </nav>
+      <div class="footer-contact">
+        <h2>Contato</h2>
+        {company.whatsappUrl && <a href={company.whatsappUrl} data-whatsapp="footer">WhatsApp</a>}
+        {company.email && <a href={`mailto:${company.email}`} data-contact="footer_email">{company.email}</a>}
+        <a href="/#cotacao" data-contact="footer">Solicitar cotação</a>
+        {company.socials.map(({ label, href }) => <a href={href} data-contact={`footer_${label.toLowerCase()}`}>{label}</a>)}
+      </div>
+    </div>
+    {(legal.name || legal.cnpj || legal.address || legal.registration) && (
+      <div class="footer-legal">
+        {legal.name && <span>{legal.name}</span>}
+        {legal.cnpj && <span>CNPJ {legal.cnpj}</span>}
+        {legal.registration && <span>Registro da corretora {legal.registration}</span>}
+        {legal.address && <span>{legal.address}</span>}
+      </div>
+    )}
+    <div class="footer-bottom">
+      <p>© {new Date().getFullYear()} MM Protect. Todos os direitos reservados.</p>
+      <div class="footer-privacy">
+        <a href="/privacidade/">Política de privacidade</a>
+        {hasMarketing && <button class="text-button" type="button" data-open-consent>Preferências de cookies</button>}
+      </div>
+    </div>
+  </div>
+</footer>
+<a class="whatsapp-float" href={company.whatsappUrl || '/#cotacao'} data-whatsapp={company.whatsappUrl ? 'floating' : undefined} data-contact={company.whatsappUrl ? undefined : 'floating'} aria-label={company.whatsappUrl ? 'Falar com a MM Protect pelo WhatsApp' : 'Preparar cotação para o WhatsApp'}>
+  <Icon name="whatsapp" size={26} />
+</a>

@@ -1,0 +1,35 @@
+{
+  "name": "mm-protect",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint .",
+    "typecheck": "astro check",
+    "test": "node --test tests/site.test.mjs",
+    "audit:performance": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.2.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "astro": "^7.4.13",
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "@eslint/js": "^9.39.0",
+    "axe-core": "^4.11.0",
+    "chrome-launcher": "^1.2.3",
+    "eslint": "^9.39.0",
+    "eslint-plugin-astro": "^1.5.0",
+    "lighthouse": "^13.0.0",
+    "playwright-core": "^1.57.0",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8.50.0",
+    "vite": "^8.4.0"
+  }
+}

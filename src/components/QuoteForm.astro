@@ -1,0 +1,60 @@
+---
+import { company } from '../config';
+import Icon from './Icon.astro';
+
+const yearLimit = new Date().getFullYear() + 1;
+---
+<form class="quote-form" id="quote-form" data-whatsapp-number={company.whatsapp} data-year-limit={yearLimit} aria-labelledby="quote-heading">
+  <fieldset disabled>
+    <legend id="quote-heading">Dados para cotação</legend>
+    <p class="sr-only" role="status" data-quote-status></p>
+    <div class="form-grid">
+      <div class="field">
+        <label for="nome">Nome <span aria-hidden="true">*</span></label>
+        <input type="text" id="nome" name="name" autocomplete="name" minlength="2" maxlength="80" required aria-describedby="nome-error" />
+        <span class="field-error" id="nome-error" hidden></span>
+      </div>
+      <div class="field">
+        <label for="telefone">WhatsApp <span aria-hidden="true">*</span></label>
+        <input type="tel" id="telefone" name="phone" autocomplete="tel" inputmode="tel" maxlength="22" placeholder="(DDD) 99999-9999" required aria-describedby="telefone-error" />
+        <span class="field-error" id="telefone-error" hidden></span>
+      </div>
+      <div class="field">
+        <label for="veiculo">Marca e modelo <span aria-hidden="true">*</span></label>
+        <input type="text" id="veiculo" name="vehicle" autocomplete="off" minlength="2" maxlength="80" placeholder="Ex.: Fiat Argo" required aria-describedby="veiculo-error" />
+        <span class="field-error" id="veiculo-error" hidden></span>
+      </div>
+      <div class="field">
+        <label for="ano">Ano do veículo <span aria-hidden="true">*</span></label>
+        <input type="text" id="ano" name="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="AAAA" required aria-describedby="ano-error" />
+        <span class="field-error" id="ano-error" hidden></span>
+      </div>
+      <div class="field field-full">
+        <label for="tipo">Tipo de contratação <span aria-hidden="true">*</span></label>
+        <select id="tipo" name="type" required aria-describedby="tipo-error">
+          <option value="">Selecione uma opção</option>
+          <option value="primeiro_seguro">Primeiro seguro</option>
+          <option value="renovacao">Renovação</option>
+          <option value="pesquisa">Estou pesquisando opções</option>
+        </select>
+        <span class="field-error" id="tipo-error" hidden></span>
+      </div>
+    </div>
+    <button class="button button-dark form-button" type="submit">
+      {company.whatsapp ? 'Continuar no WhatsApp' : 'Preparar mensagem'}
+    </button>
+  </fieldset>
+  <p class="form-note">Usamos esses dados para montar a mensagem de cotação no seu dispositivo. <a href="/privacidade/">Política de privacidade</a></p>
+  <noscript><p>Ative o JavaScript para preparar sua mensagem de cotação.{company.whatsappUrl && <> Você também pode <a href={company.whatsappUrl}>falar pelo WhatsApp</a>.</>}</p></noscript>
+</form>
+{!company.whatsapp && (
+  <dialog class="site-dialog" id="quote-preview" aria-labelledby="preview-title">
+    <form method="dialog" class="dialog-close"><button type="submit" class="icon-button" aria-label="Fechar prévia"><Icon name="close" /></button></form>
+    <h2 id="preview-title">Sua mensagem de cotação</h2>
+    <p>O atendimento pelo WhatsApp está indisponível neste site.</p>
+    <label class="sr-only" for="quote-message">Mensagem preparada</label>
+    <textarea id="quote-message" readonly rows="8" spellcheck="false"></textarea>
+    <button class="button button-dark" type="button" data-copy-quote>Copiar mensagem</button>
+    <p class="copy-status" aria-live="polite" data-copy-status></p>
+  </dialog>
+)}

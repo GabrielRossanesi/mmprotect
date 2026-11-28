@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { company, hasMarketing } from '../config';
+const privacyContact = company.privacyEmail || company.email;
+---
+<Base title="Política de privacidade | MM Protect" description="Saiba como funciona o uso de dados no formulário de cotação e na navegação pelo site da MM Protect.">
+  <article class="section legal-page">
+    <div class="container legal-inner">
+      <h1>Política de privacidade</h1>
+      <p class="legal-lead">Entenda como a MM Protect Corretora de Seguros usa dados no site e no atendimento de cotação.</p>
+      <h2>Dados da cotação</h2>
+      <p>O formulário usa nome, telefone, marca, modelo, ano do veículo e tipo de contratação para preparar a mensagem de cotação no seu dispositivo. O site não envia os campos para um servidor da MM Protect nem os inclui em eventos de mensuração.</p>
+      <p>Ao continuar para o WhatsApp, o aplicativo recebe o texto preparado para você revisar. O atendimento da corretora começa quando você envia a mensagem. A MM Protect usa as informações recebidas para responder ao contato e orientar a cotação.</p>
+      <h2>Serviços de terceiros</h2>
+      <p>O WhatsApp trata informações conforme suas próprias condições e políticas. Você pode consultar a <a href="https://www.whatsapp.com/legal/privacy-policy">Política de privacidade do WhatsApp</a> antes de abrir a conversa.</p>
+      <h2>Cookies e mensuração</h2>
+      {hasMarketing ? (
+        <>
+          <p>O site pode usar ferramentas opcionais de análise de navegação e publicidade conforme as categorias disponíveis nas suas preferências. Sua escolha fica registrada neste navegador. Se você aceitar alguma categoria, o site pode preservar parâmetros da campanha durante a sessão e medir interações como a abertura de perguntas e a intenção de entrar em contato.</p>
+          <p>Você pode mudar sua escolha em <button class="text-button" type="button" data-open-consent>Preferências de cookies</button>.</p>
+        </>
+      ) : (
+        <p>Nesta versão, o site não carrega ferramentas externas de análise de navegação ou publicidade. As fontes e imagens são servidas pelo próprio site.</p>
+      )}
+      <h2>Solicitações sobre seus dados</h2>
+      {privacyContact ? (
+        <p>Para pedir informações ou exercer seus direitos relacionados aos dados pessoais, escreva para <a href={`mailto:${privacyContact}`}>${privacyContact}</a>.</p>
+      ) : company.whatsappUrl ? (
+        <p>Para pedir informações sobre o tratamento de dados, entre em contato pelo <a href={company.whatsappUrl} data-whatsapp="privacy">WhatsApp oficial da MM Protect</a>.</p>
+      ) : (
+        <p>Quando entrar em contato com a MM Protect, indique que sua solicitação se refere a dados pessoais.</p>
+      )}
+      <a class="text-link legal-back" href="/#inicio">Voltar ao início</a>
+    </div>
+  </article>
+</Base>

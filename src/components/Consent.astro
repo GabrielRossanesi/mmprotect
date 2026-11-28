@@ -1,0 +1,27 @@
+---
+import { marketing } from '../config';
+import Icon from './Icon.astro';
+---
+<aside class="consent-banner" aria-label="Preferências de cookies" data-consent-banner hidden>
+  <p>Você pode permitir o uso de cookies opcionais para análise de navegação ou publicidade. <a href="/privacidade/">Política de privacidade</a></p>
+  <div class="consent-actions">
+    <button class="button button-dark" type="button" data-allow-consent>Aceitar opcionais</button>
+    <button class="button button-outline" type="button" data-reject-consent>Recusar opcionais</button>
+    <button class="text-button" type="button" data-open-consent>Personalizar</button>
+  </div>
+</aside>
+<dialog class="site-dialog consent-dialog" aria-labelledby="consent-title" data-consent-dialog>
+  <form method="dialog" class="dialog-close"><button type="submit" class="icon-button" aria-label="Fechar preferências"><Icon name="close" /></button></form>
+  <h2 id="consent-title">Preferências de cookies</h2>
+  <form data-consent-form>
+    {(marketing.gtm || marketing.ga4) && <label class="consent-option">
+      <input type="checkbox" name="analytics" />
+      <span><strong>Análise de navegação</strong><small>Ajuda a entender quais páginas e ações são mais usadas.</small></span>
+    </label>}
+    {(marketing.gtm || marketing.ads || marketing.meta) && <label class="consent-option">
+      <input type="checkbox" name="ads" />
+      <span><strong>Publicidade</strong><small>Permite medir campanhas e personalizar anúncios.</small></span>
+    </label>}
+    <button class="button button-dark" type="submit">Salvar preferências</button>
+  </form>
+</dialog>
