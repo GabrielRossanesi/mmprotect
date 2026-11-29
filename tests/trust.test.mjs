@@ -8,9 +8,20 @@ import axe from 'axe-core';
 const development = process.env.QA_DEV_URL || 'http://127.0.0.1:4191';
 const production = process.env.QA_URL || 'http://127.0.0.1:4190';
 
-test('build exclui fixtures, seções sem aprovação e schema de avaliações', async () => {
+test('build inclui seguradoras reais e exclui avaliações de demonstração', async () => {
   const html = await readFile('dist/index.html', 'utf8');
-  assert.doesNotMatch(html, /demo-review|demo-insurer|Marina Almeida|Demonstração local|<section[^>]+data-insurers|<section[^>]+data-testimonials|AggregateRating|"Review"/);
+  assert.doesNotMatch(html, /demo-review|demo-insurer|Marina Almeida|Demonstração local|<section[^>]+data-testimonials|AggregateRating|"Review"/);
+  assert.match(html, /Seguradoras no Brasil/);
+  assert.match(html, /<section[^>]+data-insurers/);
+  assert.equal((html.match(/data-insurer="/g) ?? []).length, 8);
+  for (const id of ['porto', 'allianz', 'tokio', 'hdi', 'bradesco', 'mapfre', 'zurich', 'yelum']) {
+    const extension = id === 'tokio' ? 'png' : 'svg';
+    assert.ok(html.includes(`/brand/insurers/${id}.${extension}`));
+    if (extension === 'png') continue;
+    const logo = await readFile(`public/brand/insurers/${id}.svg`, 'utf8');
+    assert.match(logo, /<svg\b/);
+    assert.doesNotMatch(logo, /<script\b|<foreignObject\b|\bonload\s*=|<image\b/i);
+  }
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.deepEqual(graph['@graph'].map((entry) => entry['@type']), ['InsuranceAgency', 'WebSite', 'WebPage']);
   for (const file of await readdir('dist/_astro')) {
@@ -32,7 +43,7 @@ test('demo responsiva, carrossel, pausa, loop e movimento reduzido', async () =>
       await page.goto(development, { waitUntil: 'networkidle' });
       await page.addStyleTag({ content: 'astro-dev-toolbar { display: none !important; }' });
       assert.equal(await page.locator('[data-testimonials] .review-card').count(), 6);
-      assert.equal(await page.locator('[data-marquee-group] li').count(), 6);
+      assert.equal(await page.locator('[data-marquee-group] li').count(), 8);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       assert.equal(await page.locator('[data-clone]').count(), 0);
       const reviews = page.locator('[data-review-track]');
@@ -88,7 +99,9 @@ test('demo responsiva, carrossel, pausa, loop e movimento reduzido', async () =>
 
     const live = await browser.newPage({ reducedMotion: 'reduce' });
     await live.goto(production);
-    assert.equal(await live.locator('[data-testimonials], [data-insurers]').count(), 0);
+    assert.equal(await live.locator('[data-testimonials]').count(), 0);
+    assert.equal(await live.locator('[data-marquee-group] img').count(), 8);
+    assert.equal(await live.locator('#insurers-title').textContent(), 'Seguradoras no Brasil');
     await live.locator('.hero .button-gold').click();
     const events = await live.evaluate(() => window.dataLayer);
     assert.equal(events.filter(({ event }) => event === 'quote_cta_click').length, 1);

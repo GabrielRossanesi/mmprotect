@@ -492,7 +492,7 @@ main [id], footer[id] { scroll-margin-top: calc(var(--header-height) + .75rem); 
 .insurer-track { display: flex; width: max-content; }
 .insurer-group { display: flex; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: 0 clamp(2rem, 5vw, 5rem) 0 0; list-style: none; }
 .insurer-group li { display: grid; flex: 0 0 11rem; min-height: 3rem; place-items: center; }
-.insurer-group img { width: 11rem; height: 3rem; object-fit: contain; }
+.insurer-group img { width: var(--logo-width, 11rem); max-width: 11rem; height: 3rem; object-fit: contain; filter: brightness(0) invert(1); }
 .demo-wordmark { font: 500 1.75rem/1 var(--display); letter-spacing: -.04em; color: #e8c789; }
 .insurers[data-animated] .insurer-window { overflow: hidden; }
 .testimonials { background: var(--paper); }

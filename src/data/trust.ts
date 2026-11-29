@@ -6,6 +6,9 @@ export interface Insurer {
   active: boolean;
   commercialConfirmed: boolean;
   logoAuthorized: boolean;
+  referenceOnly?: boolean;
+  sourceUrl?: string;
+  logoWidth?: number;
   order: number;
 }
 
@@ -23,22 +26,27 @@ export interface Testimonial {
   active: boolean;
 }
 
-// Confirmar relação comercial, marca vigente e autorização antes de ativar.
+// Exibição de referência solicitada pelo responsável pelo site.
+// Não representa confirmação de vínculo comercial com a MM Protect.
 export const insurers: Insurer[] = [
-  ['porto', 'Porto Seguro'], ['allianz', 'Allianz'], ['tokio', 'Tokio Marine'],
-  ['hdi', 'HDI Seguros'], ['bradesco', 'Bradesco Seguros'], ['mapfre', 'MAPFRE'],
-  ['zurich', 'Zurich'], ['azul', 'Azul Seguros'], ['suhai', 'Suhai Seguradora'],
-  ['yelum', 'Yelum Seguradora'],
-].map(([id, name], order) => ({
-  id, name, logo: '', alt: name, active: false,
-  commercialConfirmed: false, logoAuthorized: false, order,
+  { id: 'porto', name: 'Porto Seguro', logoWidth: 140, sourceUrl: 'https://www.portoseguro.com.br/' },
+  { id: 'allianz', name: 'Allianz', logoWidth: 152, sourceUrl: 'https://www.allianz.com.br/' },
+  { id: 'tokio', name: 'Tokio Marine', logoWidth: 176, sourceUrl: 'https://www.tokiomarine.com.br/' },
+  { id: 'hdi', name: 'HDI Seguros', logoWidth: 96, sourceUrl: 'https://www.hdiseguros.com.br/' },
+  { id: 'bradesco', name: 'Bradesco Seguros', logoWidth: 176, sourceUrl: 'https://www.bradescoseguros.com.br/clientes' },
+  { id: 'mapfre', name: 'MAPFRE', logoWidth: 176, sourceUrl: 'https://www.mapfre.com/en/' },
+  { id: 'zurich', name: 'Zurich', logoWidth: 152, sourceUrl: 'https://www.zurich.com.br/' },
+  { id: 'yelum', name: 'Yelum Seguradora', logoWidth: 128, sourceUrl: 'https://www.yelumseguros.com.br/' },
+].map((item, order) => ({
+  ...item, logo: `/brand/insurers/${item.id}.${item.id === 'tokio' ? 'png' : 'svg'}`, alt: item.name, active: true,
+  commercialConfirmed: false, logoAuthorized: true, referenceOnly: true, order,
 }));
 
 // Somente conteúdo real revisado e autorizado entra neste cadastro.
 export const testimonials: Testimonial[] = [];
 
 export function publishedInsurers(records: Insurer[]) {
-  return records.filter((item) => item.active && item.commercialConfirmed && item.logoAuthorized && item.logo.startsWith('/'))
+  return records.filter((item) => item.active && (item.commercialConfirmed || item.referenceOnly) && item.logoAuthorized && item.logo.startsWith('/'))
     .sort((a, b) => a.order - b.order);
 }
 
