@@ -502,7 +502,7 @@ main [id], footer[id] { scroll-margin-top: calc(var(--header-height) + .75rem); 
 .review-controls { display: flex; gap: .5rem; }
 .review-controls .icon-button { border: 1px solid #938c7e; font-size: 1.75rem; }
 .review-controls button:disabled { opacity: .45; }
-.review-track { position: relative; display: flex; gap: 1.5rem; padding: 0 0 1rem; overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.review-track { position: relative; display: flex; gap: 1.5rem; padding: 0 0 1rem; overflow-x: auto; overflow-y: hidden; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .review-card { display: flex; flex-direction: column; flex: 0 0 100%; min-width: 0; padding: 1.5rem; border: 1px solid var(--line); scroll-snap-align: start; scroll-snap-stop: always; }
 .review-stars { color: var(--bronze); letter-spacing: .125em; line-height: 1; }
 .review-star { display: inline-block; }
