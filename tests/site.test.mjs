@@ -74,15 +74,15 @@ test('menu e FAQ funcionam por teclado e as âncoras apontam para seções reais
     await page.keyboard.press('Enter');
     assert.equal(await disclosure.getAttribute('open'), '');
     const navigation = page.getByRole('navigation', { name: 'Navegação principal' });
-    await navigation.getByRole('link', { name: 'Seguro auto', exact: true }).focus();
+    await navigation.getByRole('link', { name: 'Produtos', exact: true }).focus();
     await page.keyboard.press('Escape');
     assert.equal(await disclosure.getAttribute('open'), null);
     assert.equal(await menu.evaluate((element) => element === document.activeElement), true);
     await page.keyboard.press('Enter');
-    await navigation.getByRole('link', { name: 'Coberturas', exact: true }).click();
+    await navigation.getByRole('link', { name: 'Produtos', exact: true }).click();
     assert.equal(await disclosure.getAttribute('open'), null);
-    assert.equal(await page.evaluate(() => location.hash), '#coberturas');
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'coberturas');
+    assert.equal(await page.evaluate(() => location.hash), '#seguro-auto');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'seguro-auto');
 
     const first = page.locator('[data-faq="preco"] summary');
     await first.focus();

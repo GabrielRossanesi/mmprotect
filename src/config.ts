@@ -59,8 +59,7 @@ export const hasMarketing = Object.values(marketing).some(Boolean);
 
 export const navigation = [
   { label: 'Início', id: 'inicio' },
-  { label: 'Seguro auto', id: 'seguro-auto' },
-  { label: 'Coberturas', id: 'coberturas' },
+  { label: 'Produtos', id: 'seguro-auto' },
   { label: 'Sobre nós', id: 'sobre' },
   { label: 'Dúvidas frequentes', id: 'duvidas' },
   { label: 'Contato', id: 'contato' },
