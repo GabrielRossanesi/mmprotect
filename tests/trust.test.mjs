@@ -8,9 +8,13 @@ import axe from 'axe-core';
 const development = process.env.QA_DEV_URL || 'http://127.0.0.1:4191';
 const production = process.env.QA_URL || 'http://127.0.0.1:4190';
 
-test('build inclui seguradoras reais e exclui avaliações de demonstração', async () => {
+test('build inclui exemplos identificados e exclui schema de avaliações fictícias', async () => {
   const html = await readFile('dist/index.html', 'utf8');
-  assert.doesNotMatch(html, /demo-review|demo-insurer|Marina Almeida|Demonstração local|<section[^>]+data-testimonials|AggregateRating|"Review"/);
+  assert.doesNotMatch(html, /demo-insurer|Demonstração local|AggregateRating|"Review"/);
+  assert.match(html, /data-testimonials-demo/);
+  assert.match(html, /Exemplos fictícios para revisão do layout\./);
+  assert.equal((html.match(/class="review-card"/g) ?? []).length, 6);
+  assert.equal((html.match(/Exemplo ilustrativo/g) ?? []).length, 6);
   assert.match(html, /Seguradoras no Brasil/);
   assert.match(html, /<section[^>]+data-insurers/);
   assert.equal((html.match(/data-insurer="/g) ?? []).length, 8);
@@ -99,7 +103,8 @@ test('demo responsiva, carrossel, pausa, loop e movimento reduzido', async () =>
 
     const live = await browser.newPage({ reducedMotion: 'reduce' });
     await live.goto(production);
-    assert.equal(await live.locator('[data-testimonials]').count(), 0);
+    assert.equal(await live.locator('[data-testimonials-demo] .review-card').count(), 6);
+    assert.equal(await live.locator('#testimonials-demo-note').isVisible(), true);
     assert.equal(await live.locator('[data-marquee-group] img').count(), 8);
     assert.equal(await live.locator('#insurers-title').textContent(), 'Seguradoras no Brasil');
     await live.locator('.hero .button-gold').click();

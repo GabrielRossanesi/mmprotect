@@ -1,14 +1,19 @@
 ---
-import { testimonials, publishedTestimonials } from '../data/trust';
+import { testimonials, publishedTestimonials, showTestimonialExamples } from '../data/trust';
 let items = publishedTestimonials(testimonials);
-if (import.meta.env.DEV && !items.length) {
+let demonstration = false;
+if (!items.length && (import.meta.env.DEV || showTestimonialExamples)) {
   items = (await import('../data/trust-demo')).demoTestimonials;
+  demonstration = true;
 }
 ---
-{items.length > 0 && <section class="section testimonials" aria-labelledby="testimonials-title" data-testimonials>
+{items.length > 0 && <section class="section testimonials" aria-labelledby="testimonials-title" aria-describedby={demonstration ? 'testimonials-demo-note' : undefined} data-testimonials data-testimonials-demo={demonstration || undefined}>
   <div class="container">
     <div class="review-heading">
-      <h2 id="testimonials-title">Experiências de clientes</h2>
+      <div>
+        <h2 id="testimonials-title">Experiências de clientes</h2>
+        {demonstration && <p class="review-demo-note" id="testimonials-demo-note">Exemplos fictícios para revisão do layout.</p>}
+      </div>
       <div class="review-controls" hidden data-review-controls>
         <button class="icon-button" type="button" aria-label="Avaliação anterior" data-review-prev>‹</button>
         <button class="icon-button" type="button" aria-label="Próxima avaliação" data-review-next>›</button>

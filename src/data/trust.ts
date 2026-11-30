@@ -45,6 +45,10 @@ export const insurers: Insurer[] = [
 // Somente conteúdo real revisado e autorizado entra neste cadastro.
 export const testimonials: Testimonial[] = [];
 
+// Temporário: exemplos autorizados para validar o layout publicado.
+// Os depoimentos reais elegíveis sempre têm prioridade sobre os exemplos.
+export const showTestimonialExamples = true;
+
 export function publishedInsurers(records: Insurer[]) {
   return records.filter((item) => item.active && (item.commercialConfirmed || item.referenceOnly) && item.logoAuthorized && item.logo.startsWith('/'))
     .sort((a, b) => a.order - b.order);
