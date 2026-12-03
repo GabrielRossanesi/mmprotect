@@ -44,7 +44,7 @@ const yearLimit = new Date().getFullYear() + 1;
       {company.whatsapp ? 'Continuar no WhatsApp' : 'Preparar mensagem'}
     </button>
   </fieldset>
-  <p class="form-note">Usamos esses dados para montar a mensagem de cotação no seu dispositivo. <a href="/privacidade/">Política de privacidade</a></p>
+  <p class="form-note">Revise a mensagem no WhatsApp antes de enviar. <a href="/privacidade/">Política de privacidade</a></p>
   <noscript><p>Ative o JavaScript para preparar sua mensagem de cotação.{company.whatsappUrl && <> Você também pode <a href={company.whatsappUrl}>falar pelo WhatsApp</a>.</>}</p></noscript>
 </form>
 {!company.whatsapp && (

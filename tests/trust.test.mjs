@@ -8,13 +8,13 @@ import axe from 'axe-core';
 const development = process.env.QA_DEV_URL || 'http://127.0.0.1:4191';
 const production = process.env.QA_URL || 'http://127.0.0.1:4190';
 
-test('build inclui exemplos identificados e exclui schema de avaliações fictícias', async () => {
+test('build identifica exemplos e mantém a demonstração fora do índice', async () => {
   const html = await readFile('dist/index.html', 'utf8');
   assert.doesNotMatch(html, /demo-insurer|Demonstração local|AggregateRating|"Review"/);
   assert.match(html, /data-testimonials-demo/);
   assert.match(html, /Exemplos fictícios para revisão do layout\./);
+  assert.match(html, /name="robots" content="noindex"/);
   assert.equal((html.match(/class="review-card"/g) ?? []).length, 6);
-  assert.equal((html.match(/Exemplo ilustrativo/g) ?? []).length, 6);
   assert.match(html, /Seguradoras no Brasil/);
   assert.match(html, /<section[^>]+data-insurers/);
   assert.equal((html.match(/data-insurer="/g) ?? []).length, 8);
@@ -42,7 +42,7 @@ test('demo responsiva, carrossel, pausa, loop e movimento reduzido', async () =>
   }
   const browser = await chromium.launch({ channel: 'msedge', args: spki ? [`--ignore-certificate-errors-spki-list=${spki}`] : [] });
   try {
-    for (const width of [360, 390, 768, 1024, 1440, 1920]) {
+    for (const width of [320, 360, 390, 768, 1024, 1440, 1920]) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
       await page.goto(development, { waitUntil: 'networkidle' });
       await page.addStyleTag({ content: 'astro-dev-toolbar { display: none !important; }' });
@@ -50,6 +50,12 @@ test('demo responsiva, carrossel, pausa, loop e movimento reduzido', async () =>
       assert.equal(await page.locator('[data-marquee-group] li').count(), 8);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       assert.equal(await page.locator('[data-clone]').count(), 0);
+      if (width === 320) {
+        const textSize = await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+        assert.equal(await page.locator('[data-review-next]').evaluate((e) => e.getBoundingClientRect().right <= window.innerWidth), true);
+        await textSize.evaluate((element) => element.remove());
+      }
       const reviews = page.locator('[data-review-track]');
       const first = await reviews.evaluate((element) => element.scrollLeft);
       await reviews.focus();

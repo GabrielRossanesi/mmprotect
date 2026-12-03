@@ -9,6 +9,7 @@ export interface Insurer {
   referenceOnly?: boolean;
   sourceUrl?: string;
   logoWidth?: number;
+  logoHeight?: number;
   order: number;
 }
 
@@ -32,7 +33,7 @@ export const insurers: Insurer[] = [
   { id: 'porto', name: 'Porto Seguro', logoWidth: 140, sourceUrl: 'https://www.portoseguro.com.br/' },
   { id: 'allianz', name: 'Allianz', logoWidth: 152, sourceUrl: 'https://www.allianz.com.br/' },
   { id: 'tokio', name: 'Tokio Marine', logoWidth: 176, sourceUrl: 'https://www.tokiomarine.com.br/' },
-  { id: 'hdi', name: 'HDI Seguros', logoWidth: 96, sourceUrl: 'https://www.hdiseguros.com.br/' },
+  { id: 'hdi', name: 'HDI Seguros', logoWidth: 96, logoHeight: 56, sourceUrl: 'https://www.hdiseguros.com.br/' },
   { id: 'bradesco', name: 'Bradesco Seguros', logoWidth: 176, sourceUrl: 'https://www.bradescoseguros.com.br/clientes' },
   { id: 'mapfre', name: 'MAPFRE', logoWidth: 176, sourceUrl: 'https://www.mapfre.com/en/' },
   { id: 'zurich', name: 'Zurich', logoWidth: 152, sourceUrl: 'https://www.zurich.com.br/' },

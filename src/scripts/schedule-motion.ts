@@ -10,7 +10,8 @@ export function scheduleMotion() {
       await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       if (preference.matches) { started = false; return; }
       const { initHeroMotion } = await import('./hero-motion');
-      initHeroMotion();
+      // Keep already-painted content steady when assets arrive late.
+      initHeroMotion(performance.now() < 600);
     } catch {
       // Content retains its server-rendered appearance if motion cannot start.
       started = false;

@@ -9,7 +9,7 @@ import { chromium } from 'playwright-core';
 const base = process.env.QA_URL || 'http://127.0.0.1:4173';
 const configured = process.env.QA_CONFIGURED_URL;
 const screenshots = new URL('../artifacts/screenshots/', import.meta.url);
-const widths = [360, 375, 390, 768, 1024, 1440, 1920];
+const widths = [320, 360, 375, 390, 768, 1024, 1440, 1920];
 let browser;
 
 before(async () => {
@@ -81,8 +81,8 @@ test('menu e FAQ funcionam por teclado e as âncoras apontam para seções reais
     await page.keyboard.press('Enter');
     await navigation.getByRole('link', { name: 'Produtos', exact: true }).click();
     assert.equal(await disclosure.getAttribute('open'), null);
-    assert.equal(await page.evaluate(() => location.hash), '#seguro-auto');
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'seguro-auto');
+    assert.equal(await page.evaluate(() => location.hash), '#produtos');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'produtos');
 
     const first = page.locator('[data-faq="preco"] summary');
     await first.focus();
@@ -107,39 +107,60 @@ async function fillQuote(page) {
   await page.locator('#tipo').selectOption('renovacao');
 }
 
-test('cotação local valida campos e abre uma prévia com mensagem copiável, sem envio', async () => {
-  const context = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'] });
+test('cotação valida campos e prepara o WhatsApp oficial sem envio automático', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const outgoing = [];
+  await page.route('https://wa.me/**', (route) => {
+    outgoing.push(route.request().url());
+    return route.fulfill({ status: 200, contentType: 'text/html', body: '<p>Destino interceptado no teste.</p>' });
+  });
   try {
-    const page = await context.newPage();
-    const requests = [];
-    page.on('request', (request) => requests.push(request.url()));
-    await page.goto(`${base}/?utm_source=teste#cotacao`);
-    const submit = page.getByRole('button', { name: 'Preparar mensagem' });
+    await page.goto(base + '/#cotacao');
+    const submit = page.getByRole('button', { name: 'Continuar no WhatsApp', exact: true });
     await submit.click();
     assert.equal(await page.locator('[aria-invalid="true"]').count(), 5);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'nome');
+    assert.deepEqual(outgoing, []);
     await fillQuote(page);
     await page.locator('#ano').fill('1800');
     await submit.click();
     assert.match(await page.locator('#ano-error').textContent(), /1900/);
     await page.locator('#ano').fill('2023');
+    assert.deepEqual(outgoing, []);
+    await page.evaluate(() => window.addEventListener('pagehide', () => sessionStorage.setItem('qa-events', JSON.stringify(window.dataLayer))));
+    const request = page.waitForRequest('https://wa.me/**');
     await submit.click();
-    const dialog = page.getByRole('dialog', { name: 'Sua mensagem de cotação' });
-    assert.equal(await dialog.isVisible(), true);
-    const message = await page.locator('#quote-message').inputValue();
-    assert.match(message, /Pessoa de Teste\nWhatsApp: \(11\) 91234-5678\nVeículo: Fiat Argo\nAno: 2023\nTipo de contratação: Renovação/);
-    await dialog.getByRole('button', { name: 'Copiar mensagem' }).click();
-    await page.getByText('Mensagem copiada.', { exact: true }).waitFor();
-    assert.equal((await page.evaluate(() => window.navigator.clipboard.readText())).replace(/\r\n/g, '\n'), message);
-    await page.keyboard.press('Escape');
-    assert.equal(await dialog.isVisible(), false);
-    await page.waitForFunction(() => document.querySelector('#quote-message').value === '');
-    const events = await page.evaluate(() => window.dataLayer);
-    assert.equal(events.filter(({ event }) => event === 'quote_form_start').length, 1);
-    assert.doesNotMatch(JSON.stringify(events), /Pessoa de Teste|91234|Argo|utm_source|quote_form_submit/);
-    assert.equal(requests.every((url) => new URL(url).origin === new URL(base).origin), true);
-  } finally {
-    await context.close();
+    const destination = new URL((await request).url());
+    assert.equal(destination.pathname, '/5511954454911');
+    assert.match(destination.searchParams.get('text'), /Nome: Pessoa de Teste\nWhatsApp: \(11\) 91234-5678\nVeículo: Fiat Argo\nAno: 2023\nTipo de contratação: Renovação/);
+    await page.goto(base);
+    const events = await page.evaluate(() => sessionStorage.getItem('qa-events'));
+    assert.match(events, /quote_form_submit/);
+    assert.doesNotMatch(events, /Pessoa de Teste|91234|Fiat Argo/);
+  } finally { await page.close(); }
+});
+
+test('texto ampliado mantém conteúdo e menu acessíveis em 320, 390 e 1440px', async () => {
+  for (const width of [320, 390, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    try {
+      await page.goto(base);
+      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(100);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      assert.equal(await page.locator('.hero-line').evaluateAll((lines) => lines.every((line) => {
+        const range = document.createRange(); range.selectNodeContents(line);
+        return range.getBoundingClientRect().right <= window.innerWidth + 1;
+      })), true);
+      if (width < 1100) {
+        const menu = page.locator('[data-mobile-menu] summary');
+        assert.equal(await menu.evaluate((e) => e.getBoundingClientRect().right <= window.innerWidth), true);
+        await menu.click();
+        assert.equal(await page.getByRole('navigation', { name: 'Navegação principal' }).isVisible(), true);
+        await page.keyboard.press('Escape');
+      }
+    } finally { await page.close(); }
   }
 });
 
@@ -149,7 +170,7 @@ test('axe WCAG 2.1 AA em desktop, mobile, formulário inválido e política', as
     try {
       for (const path of ['/', '/privacidade/']) {
         await page.goto(base + path);
-        if (path === '/' && width === 390) await page.getByRole('button', { name: 'Preparar mensagem' }).click();
+        if (path === '/' && width === 390) await page.getByRole('button', { name: 'Continuar no WhatsApp' }).click();
         await page.addScriptTag({ content: axe.source });
         const findings = await page.evaluate(async () => {
           const result = await window.axe.run({ runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
@@ -163,7 +184,7 @@ test('axe WCAG 2.1 AA em desktop, mobile, formulário inválido e política', as
   }
 });
 
-test('conteúdo e FAQ são acessíveis sem JavaScript, e arquivo robots protege a prévia', async () => {
+test('conteúdo e FAQ funcionam sem JavaScript e indexação protege a demonstração', async () => {
   const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   try {
     await page.goto(base);
@@ -175,11 +196,12 @@ test('conteúdo e FAQ são acessíveis sem JavaScript, e arquivo robots protege 
     await menu.click();
     await page.getByText('O que é franquia?', { exact: true }).click();
     assert.equal(await page.locator('[data-faq="franquia"]').getAttribute('open'), '');
-    assert.equal(await page.getByRole('button', { name: 'Preparar mensagem' }).isEnabled(), false);
+    assert.equal(await page.getByRole('button', { name: 'Continuar no WhatsApp' }).isEnabled(), false);
     assert.match(await (await page.request.get(base + '/robots.txt')).text(), /Disallow: \//);
-    assert.doesNotMatch(await (await page.request.get(base + '/sitemap.xml')).text(), /localhost|127\.0\.0\.1|<loc>/);
+    assert.doesNotMatch(await (await page.request.get(base + '/sitemap.xml')).text(), /localhost|127\.0\.0\.1/);
     assert.equal((await page.request.get(base + '/llms.txt')).status(), 200);
     assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex');
+    assert.doesNotMatch(await (await page.request.get(base + '/sitemap.xml')).text(), /<loc>/);
   } finally {
     await page.close();
   }

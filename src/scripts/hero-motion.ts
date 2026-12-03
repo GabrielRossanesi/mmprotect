@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 
-export function initHeroMotion() {
+export function initHeroMotion(animateImage = true) {
   const media = gsap.matchMedia();
   let played = false;
   try {
@@ -8,15 +8,11 @@ export function initHeroMotion() {
       if (played || window.scrollY > 32) return;
       played = true;
       document.body.dataset.heroMotion = 'ready';
-      const hero = gsap.timeline({ defaults: { duration: 0.85, ease: 'power3.out' } });
+      if (!animateImage) return () => { delete document.body.dataset.heroMotion; };
+      const hero = gsap.timeline({ defaults: { duration: 0.4, ease: 'power3.out' } });
       hero.from('.hero-picture img', {
-        scale: window.innerWidth >= 1100 ? 1.09 : 1.045, duration: 1.4, clearProps: 'transform',
-      }, 0)
-        .from('[data-header] .brand', { y: -18, clipPath: 'inset(0 100% 0 0)', clearProps: 'transform,clipPath' }, 0)
-        .from('[data-header] .desktop-nav > a, [data-header] .menu-button', { y: -16, stagger: 0.08, clearProps: 'transform' }, 0.06)
-        .from('.hero-inner > p', { y: 32, duration: 0.75, clearProps: 'transform' }, 0.12)
-        .from('.hero-actions > a', { y: 36, stagger: 0.1, clearProps: 'transform' }, 0.2);
-      hero.from('.hero-line', { yPercent: 110, duration: 0.85, stagger: 0.1, ease: 'power4.out' }, 0);
+        scale: window.innerWidth >= 1100 ? 1.035 : 1.015, duration: 0.65, clearProps: 'transform',
+      }, 0);
       const revealFocus = () => {
         hero.progress(1);
       };

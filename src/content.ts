@@ -1,17 +1,17 @@
 export const coverages = [
-  { title: 'Roubo e furto', description: 'Proteção financeira se o veículo for roubado ou furtado em uma situação prevista na apólice.' },
+  { title: 'Roubo e furto', description: 'Proteção financeira em caso de roubo ou furto previsto na apólice.' },
   { title: 'Colisão', description: 'Cobertura para danos ao veículo em acidentes previstos no contrato.' },
-  { title: 'Danos a terceiros', description: 'Pode cobrir danos que você causar a outras pessoas, conforme as responsabilidades e os limites da apólice.' },
-  { title: 'Assistência 24 horas', description: 'Apoio em emergências, como guincho ou socorro em caso de pane, conforme os serviços contratados.' },
+  { title: 'Danos a terceiros', description: 'Danos a outras pessoas, conforme a responsabilidade e os limites contratados.' },
+  { title: 'Assistência 24 horas', description: 'Guincho e socorro em caso de pane, conforme o plano contratado.' },
   { title: 'Vidros, faróis e retrovisores', description: 'Opções de reparo ou troca de componentes, conforme as condições contratadas.' },
-  { title: 'Carro reserva', description: 'Veículo temporário para manter sua rotina em situações previstas na apólice.' },
-  { title: 'Eventos naturais', description: 'Algumas apólices oferecem proteção para danos de alagamento, granizo ou outros eventos previstos no contrato.' },
+  { title: 'Carro reserva', description: 'Veículo temporário em situações previstas na apólice.' },
+  { title: 'Eventos naturais', description: 'Alagamento, granizo e outros eventos previstos no contrato.' },
 ];
 
 export const steps = [
-  { title: 'Conte sobre seu veículo', description: 'Informe o modelo, o ano e se você quer contratar ou renovar o seguro.' },
-  { title: 'Conheça suas opções', description: 'Converse com a corretora sobre coberturas, franquias e limites que fazem sentido para sua rotina.' },
-  { title: 'Escolha seu seguro', description: 'Compare as condições e siga com a contratação da opção que atende às suas necessidades.' },
+  { title: 'Prepare sua mensagem', description: 'Informe seu contato e os dados do veículo.' },
+  { title: 'Envie pelo WhatsApp', description: 'Revise o texto e envie para a MM Protect.' },
+  { title: 'Avalie as opções', description: 'Converse sobre propostas, coberturas e contratação.' },
 ];
 
 export const faq = [

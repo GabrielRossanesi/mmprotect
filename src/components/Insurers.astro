@@ -16,7 +16,7 @@ if (import.meta.env.DEV && !items.length) {
     <div class="insurer-track" data-marquee-track>
       <ul class="insurer-group" role="list" data-marquee-group>
         {items.map((item) => <li data-insurer={item.id}>
-          {item.logo ? <img src={item.logo} alt={item.alt} width="176" height="48" loading="eager" fetchpriority="low" decoding="async" style={item.logoWidth ? `--logo-width: ${item.logoWidth}px` : undefined} /> : <span class="demo-wordmark">{item.name}</span>}
+          {item.logo ? <img src={item.logo} alt={item.alt} width="176" height="48" loading="eager" fetchpriority="low" decoding="async" style={`--logo-width: ${item.logoWidth ?? 176}px; --logo-height: ${item.logoHeight ?? 48}px`} /> : <span class="demo-wordmark">{item.name}</span>}
         </li>)}
       </ul>
     </div>

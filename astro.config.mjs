@@ -4,9 +4,11 @@ import process from 'node:process';
 import { URL } from 'node:url';
 
 const mode = process.argv.includes('dev') ? 'development' : 'production';
-const configuredSite = mode === 'development' || process.env.VERCEL_ENV === 'preview'
+const environment = loadEnv(mode, process.cwd(), 'PUBLIC_');
+const allowIndexing = environment.PUBLIC_ALLOW_INDEXING === 'true';
+const configuredSite = mode === 'development' || process.env.VERCEL_ENV === 'preview' || !allowIndexing
   ? undefined
-  : loadEnv(mode, process.cwd(), 'PUBLIC_').PUBLIC_SITE_URL?.trim();
+  : (environment.PUBLIC_SITE_URL?.trim() || 'https://mmprotect.vercel.app');
 const site = configuredSite ? new URL(configuredSite) : undefined;
 
 if (site && (site.protocol !== 'https:' || site.pathname !== '/' || site.search || site.hash || site.username || site.password)) {

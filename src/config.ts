@@ -21,16 +21,17 @@ function tagId(value: string | undefined, pattern: RegExp, key: string) {
   return id;
 }
 
-const phone = whatsappNumber(import.meta.env.PUBLIC_WHATSAPP_NUMBER);
+const phone = whatsappNumber(import.meta.env.PUBLIC_WHATSAPP_NUMBER || '5511954454911');
 
 export const company = {
   name: 'MM Protect Corretora de Seguros',
   title: 'MM Protect | Seguro Auto e Corretora de Seguros',
   description: 'Encontre opções de seguro auto com a MM Protect Corretora de Seguros. Compare coberturas e solicite uma cotação personalizada para seu veículo.',
   whatsapp: phone,
+  phoneLabel: `(${phone.slice(2, 4)}) ${phone.slice(4, -4)}-${phone.slice(-4)}`,
   whatsappUrl: phone ? `https://wa.me/${phone}?text=${encodeURIComponent('Olá! Quero saber mais sobre seguro auto com a MM Protect.')}` : '',
-  email: import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || '',
-  privacyEmail: import.meta.env.PUBLIC_PRIVACY_EMAIL?.trim() || '',
+  email: import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || 'marcel@mmprotect.com.br',
+  privacyEmail: import.meta.env.PUBLIC_PRIVACY_EMAIL?.trim() || 'marcel@mmprotect.com.br',
   local: {
     serviceArea: import.meta.env.PUBLIC_SERVICE_AREA?.trim() || '',
     openingHours: import.meta.env.PUBLIC_OPENING_HOURS?.trim() || '',
@@ -59,7 +60,7 @@ export const hasMarketing = Object.values(marketing).some(Boolean);
 
 export const navigation = [
   { label: 'Início', id: 'inicio' },
-  { label: 'Produtos', id: 'seguro-auto' },
+  { label: 'Produtos', id: 'produtos' },
   { label: 'Sobre nós', id: 'sobre' },
   { label: 'Dúvidas frequentes', id: 'duvidas' },
   { label: 'Contato', id: 'contato' },

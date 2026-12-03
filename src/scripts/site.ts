@@ -12,6 +12,13 @@ function initHeader() {
   const markScroll = () => { header.toggleAttribute('data-scrolled', window.scrollY > 24); };
   markScroll();
   header.setAttribute('data-scroll-ready', '');
+  const measureHeader = () => {
+    document.documentElement.style.setProperty('--header-measured', `${header.getBoundingClientRect().height}px`);
+  };
+  const resize = new ResizeObserver(measureHeader);
+  resize.observe(header);
+  measureHeader();
+  window.addEventListener('pagehide', (event) => { if (!event.persisted) resize.disconnect(); });
   window.addEventListener('scroll', markScroll, { passive: true });
   desktop.addEventListener('change', () => { menu.open = false; });
 

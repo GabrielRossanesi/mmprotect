@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import process from 'node:process';
+import { setTimeout as delay } from 'node:timers/promises';
 import { test } from 'node:test';
 import { chromium } from 'playwright-core';
 import axe from 'axe-core';
@@ -25,7 +26,7 @@ test('hero, rolagem, progresso, resize, foco e redução de movimento em execuç
         await page.screenshot({ path: `artifacts/motion/frames/hero-${width}-${String(frame).padStart(2, '0')}.png` });
         await page.waitForTimeout(65);
       }
-      assert.ok(new Set(scales).size > 2, 'zoom do hero muda durante a entrada');
+      assert.equal(await page.locator('.hero-line').evaluateAll((lines) => lines.every((line) => window.getComputedStyle(line).transform === 'none')), true, 'texto do hero permanece estável');
       for (let step = 0; step < 20; step++) {
         await page.mouse.wheel(0, 340);
         await page.waitForTimeout(160);
@@ -61,6 +62,19 @@ test('hero, rolagem, progresso, resize, foco e redução de movimento em execuç
       assert.deepEqual(errors, []);
       await page.close();
     }
+    const delayed = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await delayed.route('**/*.woff2*', async (route) => {
+      await delay(700);
+      await route.continue();
+    });
+    await delayed.goto(base, { waitUntil: 'domcontentloaded' });
+    const textTransforms = () => Array.from(document.querySelectorAll('.hero-line'), (line) => window.getComputedStyle(line).transform);
+    assert.deepEqual(await delayed.evaluate(textTransforms), ['none', 'none', 'none']);
+    await delayed.waitForFunction(() => document.body.dataset.heroMotion === 'ready');
+    assert.deepEqual(await delayed.evaluate(textTransforms), ['none', 'none', 'none']);
+    assert.equal(await delayed.locator('.hero-picture img').evaluate((image) => window.getComputedStyle(image).transform), 'none');
+    await delayed.close();
+
     const fallback = await browser.newPage();
     await fallback.route('**/src/scripts/motion.ts*', (route) => route.abort());
     await fallback.route('**/src/scripts/hero-motion.ts*', (route) => route.abort());

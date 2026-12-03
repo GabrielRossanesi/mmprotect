@@ -23,7 +23,7 @@ export function initMotion() {
           type: 'lines', mask: 'lines', autoSplit: true,
           onSplit(self) {
             return gsap.from(self.lines, {
-              yPercent: 100, stagger: 0.09, duration: 0.8, ease: 'power4.out',
+              yPercent: 100, stagger: 0.06, duration: 0.4, ease: 'power4.out',
               scrollTrigger: { trigger: heading, start: 'top 88%', once: true },
             });
           },
@@ -33,11 +33,11 @@ export function initMotion() {
       const intro = document.querySelector<HTMLElement>('.intro-image');
       if (intro) {
         gsap.fromTo(intro, { clipPath: desktop ? 'inset(0 100% 0 0)' : 'inset(0 0 24% 0)' }, {
-          clipPath: 'inset(0 0 0 0)', duration: 1.05, ease: 'power3.inOut',
+          clipPath: 'inset(0 0 0 0)', duration: 0.45, ease: 'power3.inOut',
           scrollTrigger: { trigger: intro, start: 'top 88%', once: true }, clearProps: 'clipPath',
         });
         gsap.fromTo('.intro-image img', { scale: 1.13 }, {
-          scale: desktop ? 1.07 : 1, duration: 1.3, ease: 'power3.out',
+          scale: desktop ? 1.07 : 1, duration: 0.65, ease: 'power3.out',
           scrollTrigger: { trigger: intro, start: 'top 88%', once: true },
         });
       }
@@ -48,7 +48,7 @@ export function initMotion() {
         const delay = item.matches('.coverage-item, .review-card') ? (siblings.indexOf(item) % columns) * 0.09 : 0;
         gsap.from(item, {
           y: item.matches('.review-card') ? 36 : desktop ? 56 : 32,
-          duration: 0.85, delay, ease: 'power3.out',
+          duration: 0.45, delay, ease: 'power3.out',
           scrollTrigger: { trigger: item, start: 'top 92%', once: true }, clearProps: 'transform',
         });
         if (item.matches('.review-card')) {
@@ -63,7 +63,7 @@ export function initMotion() {
       const steps = gsap.utils.toArray<HTMLElement>('[data-step]');
       if (journey) {
         journey.dataset.motion = '';
-        const horizontal = window.matchMedia('(min-width: 768px)').matches;
+        const horizontal = false;
         gsap.fromTo('.journey-progress-fill', { scaleX: horizontal ? 0 : 1, scaleY: horizontal ? 1 : 0 }, {
           scaleX: 1, scaleY: 1, ease: 'none',
           scrollTrigger: { trigger: journey, start: 'top 78%', end: 'bottom 45%', scrub: 0.4 },
@@ -73,29 +73,17 @@ export function initMotion() {
             trigger: step, start: 'top 74%', end: 'bottom top',
             toggleClass: { targets: step, className: 'step-active' },
           });
-          gsap.from(step.querySelectorAll('h3, p'), {
+          gsap.from(step.querySelectorAll('h4, p'), {
             x: horizontal ? 0 : 28, y: horizontal ? 36 : 0,
-            stagger: 0.1, duration: 0.8, ease: 'power3.out',
+            stagger: 0.06, duration: 0.4, ease: 'power3.out',
             scrollTrigger: { trigger: step, start: 'top 86%', once: true }, clearProps: 'transform',
           });
         });
       }
 
-      gsap.from('.about-mark svg', {
-        scale: 0.82, duration: 1.1, ease: 'power3.out',
-        scrollTrigger: { trigger: '.about-mark', start: 'top 88%', once: true }, clearProps: 'transform',
-      });
       gsap.from('.quote-form', {
-        x: desktop ? 48 : 0, y: desktop ? 0 : 32, duration: 0.9, ease: 'power3.out',
+        x: desktop ? 48 : 0, y: desktop ? 0 : 32, duration: 0.4, ease: 'power3.out',
         scrollTrigger: { trigger: '.quote-form', start: 'top 92%', once: true }, clearProps: 'transform',
-      });
-      gsap.from('.closing .button', {
-        y: 40, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: '.closing', start: 'top 70%', once: true }, clearProps: 'transform',
-      });
-      gsap.from('.closing-image', {
-        scale: 1.14, duration: 1.4, ease: 'power3.out',
-        scrollTrigger: { trigger: '.closing', start: 'top 92%', once: true },
       });
 
       if (desktop) {

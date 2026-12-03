@@ -15,7 +15,8 @@ const { legal } = company;
       </nav>
       <div class="footer-contact">
         <h2>Contato</h2>
-        {company.whatsappUrl && <a href={company.whatsappUrl} data-whatsapp="footer">WhatsApp</a>}
+        {company.whatsappUrl && <a href={company.whatsappUrl} data-whatsapp="footer">WhatsApp {company.phoneLabel}</a>}
+        {company.whatsapp && <a href={`tel:+${company.whatsapp}`} data-contact="footer_phone">Ligar para {company.phoneLabel}</a>}
         {company.email && <a href={`mailto:${company.email}`} data-contact="footer_email">{company.email}</a>}
         <a href="/#cotacao" data-contact="footer">Solicitar cotação</a>
         {company.socials.map(({ label, href }) => <a href={href} data-contact={`footer_${label.toLowerCase()}`}>{label}</a>)}

@@ -15,18 +15,19 @@ Abra o endereço local exibido pelo Astro. Para conferir o build de produção, 
 
 ## Configuração comercial e SEO
 
-Copie `.env.example` para `.env` e preencha os dados oficiais. As variáveis `PUBLIC_*` aparecem no site ou no código entregue ao navegador. Campos vazios não geram links ou registros comerciais fictícios.
+Os contatos oficiais informados pelo responsável estão configurados em `src/config.ts`: WhatsApp `+55 11 95445-4911` e e-mail `marcel@mmprotect.com.br`. As variáveis `PUBLIC_*` podem substituir esses padrões e aparecem no código entregue ao navegador. Identificação cadastral, endereço e redes continuam opcionais e só devem ser preenchidos com informações confirmadas.
 
 | Variável | Uso |
 |---|---|
-| `PUBLIC_SITE_URL` | Origem HTTPS oficial, incluindo o domínio e sem um caminho. Habilita canonical, Open Graph com URL absoluta, robots e sitemap indexável. |
+| `PUBLIC_SITE_URL` | Origem HTTPS oficial. Só entra no build indexável quando `PUBLIC_ALLOW_INDEXING=true`. |
+| `PUBLIC_ALLOW_INDEXING` | Está `false` por preferência do responsável, até a substituição das avaliações fictícias pelas reais. |
 | `PUBLIC_WHATSAPP_NUMBER` | Número oficial da corretora com 55, DDD e número. Ativa o redirecionamento do formulário, o atalho flutuante e os links diretos. |
 | `PUBLIC_CONTACT_EMAIL` e `PUBLIC_PRIVACY_EMAIL` | Contato comercial e canal de privacidade, respectivamente. |
 | `PUBLIC_INSTAGRAM_URL` e `PUBLIC_FACEBOOK_URL` | URLs completas dos perfis oficiais. |
 | `PUBLIC_LEGAL_NAME`, `PUBLIC_CNPJ`, `PUBLIC_ADDRESS`, `PUBLIC_BROKER_REGISTRATION` | Identificação comercial e cadastral confirmada pela corretora. |
 | `PUBLIC_GTM_ID`, `PUBLIC_GA4_ID`, `PUBLIC_GOOGLE_ADS_ID`, `PUBLIC_META_PIXEL_ID` | IDs oficiais dos serviços opcionais de mensuração e publicidade. |
 
-Com a configuração inicial vazia, a cotação abre uma prévia copiável e o atalho flutuante leva ao formulário. A página local tem `noindex` e o sitemap fica sem entradas até a definição da origem oficial.
+O formulário valida os cinco campos, monta a mensagem no dispositivo e abre `wa.me/5511954454911` com o texto preenchido. A pessoa revisa e envia no WhatsApp. O site não envia mensagens automaticamente nem salva os campos em um backend. O rodapé oferece WhatsApp, telefone e e-mail.
 
 ## Mensuração e consentimento
 
@@ -65,7 +66,7 @@ Edite `src/data/trust.ts`. A faixa exibe oito marcas reais como referências sob
 
 As avaliações reais usam `id`, `name`, `rating` (1 a 5), `text`, `insurance`, `active`, `verified` e `publicationAuthorized`. Os dois últimos campos documentam conferência da origem e autorização de publicação. Só ative após essa conferência. `date` usa AAAA-MM-DD e é opcional, assim como `source` e `sourceUrl` (HTTPS). Avaliações reais elegíveis têm prioridade sobre os exemplos.
 
-Os seis depoimentos fictícios estão em `src/data/trust-demo.ts`. Por autorização do responsável pelo site, `showTestimonialExamples = true` em `src/data/trust.ts` habilita temporariamente esses exemplos também em produção, com aviso na seção e a origem “Exemplo ilustrativo” em cada card. Eles continuam sem status de verificação e não geram dados estruturados `Review` ou `AggregateRating`. Para encerrar a demonstração, mude a opção para `false`; sem registros reais elegíveis, a seção fica oculta em produção. No desenvolvimento, o cadastro vazio conserva os exemplos para revisão. A faixa de seguradoras reais aparece nos dois ambientes. Para verificar as interações, rode `node --test tests/trust.test.mjs` com `QA_DEV_URL` apontando para o dev server e `QA_URL` para o build servido localmente.
+Os seis depoimentos fictícios estão em `src/data/trust-demo.ts`. Por preferência do responsável, `showTestimonialExamples = true` em `src/data/trust.ts` mantém os seis exemplos em produção para revisão, com aviso na seção e a origem “Exemplo ilustrativo” em cada card. Eles continuam sem status de verificação e não geram dados estruturados `Review` ou `AggregateRating`. Para encerrar a demonstração, mude a opção para `false`; sem registros reais elegíveis, a seção fica oculta em produção. No desenvolvimento, o cadastro vazio conserva os exemplos para revisão. A faixa de seguradoras reais aparece nos dois ambientes. Para verificar as interações, rode `node --test tests/trust.test.mjs` com `QA_DEV_URL` apontando para o dev server e `QA_URL` para o build servido localmente.
 
 O carrossel usa rolagem nativa, toque, botões e teclas direcionais. A faixa usa GSAP, pausa com mouse, foco, botão, aba oculta ou seção fora da tela. Com movimento reduzido, a faixa fica estática e pode ser percorrida horizontalmente.
 
@@ -73,7 +74,7 @@ A estrutura de avaliações pode receber um adaptador de Google Business Profile
 
 ## Indexação e informações locais
 
-O dev server e os builds com `VERCEL_ENV=preview` geram `noindex`, robots bloqueado e sitemap vazio mesmo se houver uma origem cadastrada. Em produção, informe `PUBLIC_SITE_URL` com o domínio aprovado para habilitar canonical, sitemap e indexação. O site atual continua com a configuração comercial pendente.
+O dev server e os builds com `VERCEL_ENV=preview` geram `noindex`, robots bloqueado e sitemap vazio mesmo se houver uma origem cadastrada. A indexação de produção permanece bloqueada por preferência expressa do responsável, até receber as avaliações reais. `PUBLIC_ALLOW_INDEXING=false` mantém `noindex`, robots bloqueado e sitemap vazio. Depois de substituir os exemplos por avaliações reais autorizadas, ative `PUBLIC_ALLOW_INDEXING=true` e informe `PUBLIC_SITE_URL`. A origem padrão preparada é `https://mmprotect.vercel.app`. CNPJ, endereço e registro continuam pendentes e não são presumidos.
 
 `PUBLIC_SERVICE_AREA`, `PUBLIC_OPENING_HOURS` e `PUBLIC_GOOGLE_BUSINESS_URL` reservam os dados para uma futura exibição local. Cadastre informações verificadas antes de incorporar região e horários à página e ao schema. O telefone, endereço e redes já usam os campos existentes.
 
@@ -81,6 +82,19 @@ O evento `quote_cta_click` identifica a intenção de iniciar uma cotação, com
 
 ## Motion
 
-`src/scripts/schedule-motion.ts` inicia `hero-motion.ts` após as fontes e a imagem principal estarem prontas, com oportunidade para a pintura inicial. `motion.ts` carrega na primeira rolagem e concentra os recortes das seções, ScrollTriggers e a linha de progresso. `marquee-motion.ts` cuida da faixa. A preferência por movimento reduzido reverte os efeitos e restaura a leitura estática. O carregamento inicial com essa preferência dispensa os módulos de motion.
+`src/scripts/schedule-motion.ts` mantém o título, o logo e os CTAs estáveis desde a primeira pintura. A entrada da imagem só ocorre se os recursos estiverem prontos antes de 600 ms; carregamento tardio dispensa essa entrada. `motion.ts` carrega na primeira rolagem e concentra os recortes das seções, ScrollTriggers e a linha de progresso. `marquee-motion.ts` cuida da faixa. A preferência por movimento reduzido reverte os efeitos e restaura a leitura estática. O carregamento inicial com essa preferência dispensa os módulos de motion.
 
 Para validar a navegação animada e gerar capturas sequenciais, execute `node --test tests/motion.test.mjs` com `QA_DEV_URL` apontando para a prévia de desenvolvimento. O relatório da implementação está em `RELATORIO-MOTION.md`.
+
+## Correções da auditoria de UI/UX de 03/12/2026
+
+- Contatos oficiais visíveis na apresentação da corretora, no rodapé e na privacidade. Mensagem do formulário preservada para revisão e envio no WhatsApp.
+- Menu Produtos aponta para uma apresentação explícita do seguro auto e suas opções de contratação e renovação. Âncoras antigas continuam disponíveis.
+- Apresentação e diferenciais reunidos. Etapas compactas junto ao formulário. Removidos o bloco duplicado do monograma e o fechamento com CTA repetido.
+- Cabeçalho mede sua altura real para ajustar âncoras. Logo flexível, quebra de palavras e grupos redimensionáveis permitem texto ampliado e telas de 320 px.
+- Controles do carrossel podem mudar de linha; rodapé usa trilhas de largura mínima zero. Exemplos são preservados no desenvolvimento para validar esses estados.
+- Títulos auxiliares menores, espaços mais curtos e textos de cobertura reduzidos. Logos usam tamanhos ópticos individuais e traçados originais.
+- Animações de conteúdo mais curtas. Texto do hero nunca é retirado após aparecer; carregamento tardio dispensa o zoom de entrada da imagem.
+- Por decisão do responsável, exemplos identificados permanecem na publicação e a indexação continua bloqueada até receber as avaliações reais. Não há schema de avaliações. A configuração de domínio e sitemap já está preparada para a liberação futura.
+
+As capturas e evidências antes/depois ficam em `artifacts/uiux-2026-12-03/` e `artifacts/uiux-fixes-2026-12-03/` (ignoradas pelo Git). Os testes cobrem o destino e a mensagem do WhatsApp por interceptação, sem envio a terceiros, além de teclado, texto ampliado, responsividade, movimento reduzido e exclusão de exemplos no build.
