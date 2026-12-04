@@ -10,7 +10,12 @@ if (import.meta.env.DEV && !items.length) {
 {items.length > 0 && <section class="insurers" aria-labelledby="insurers-title" data-insurers>
   <div class="container insurers-heading">
     <h2 id="insurers-title">{demonstration ? 'Seguradoras de demonstração' : items.some((item) => item.referenceOnly) ? 'Seguradoras no Brasil' : 'Opções entre diferentes seguradoras'}</h2>
-    <button type="button" class="text-button insurers-pause" data-marquee-pause aria-pressed="false" hidden>Pausar movimento</button>
+    <button type="button" class="icon-button insurers-pause" data-marquee-pause aria-label="Pausar movimento" aria-pressed="false" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path class="insurers-pause-icon" d="M7 5h3v14H7zm7 0h3v14h-3z" />
+        <path class="insurers-play-icon" d="m8 5 11 7-11 7z" />
+      </svg>
+    </button>
   </div>
   <div class="insurer-window" tabindex="0" aria-label="Seguradoras" data-marquee-window>
     <div class="insurer-track" data-marquee-track>

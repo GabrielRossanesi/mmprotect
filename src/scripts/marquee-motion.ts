@@ -38,7 +38,7 @@ export function initMarquee(section: HTMLElement) {
     const toggle = () => {
       manuallyPaused = !manuallyPaused;
       button.setAttribute('aria-pressed', String(manuallyPaused));
-      button.textContent = manuallyPaused ? 'Retomar movimento' : 'Pausar movimento';
+      button.setAttribute('aria-label', manuallyPaused ? 'Retomar movimento' : 'Pausar movimento');
       sync();
     };
     button.hidden = false;

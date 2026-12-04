@@ -358,9 +358,8 @@ main [id], footer[id] { scroll-margin-top: calc(var(--header-offset) + 1rem); }
 .footer-main a:hover { text-decoration: underline; }
 .footer-legal { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding-block: .75rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 .footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: .125rem 1rem;
   padding-block: 1rem 4.75rem;
@@ -368,7 +367,12 @@ main [id], footer[id] { scroll-margin-top: calc(var(--header-offset) + 1rem); }
   color: var(--muted);
   font-size: .875rem;
 }
-.footer-privacy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.footer-copyright, .footer-credit { min-width: 0; text-align: center; }
+.footer-copyright { grid-row: 1; }
+.footer-credit { grid-row: 2; }
+.footer-bottom .footer-credit a { display: inline; min-height: 0; color: var(--bronze); font-weight: 600; }
+.footer-credit a:hover { color: var(--ink); }
+.footer-privacy { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0 1rem; min-width: 0; }
 .footer-privacy .text-button { min-height: 2.75rem; }
 .whatsapp-float {
   display: grid;
@@ -477,7 +481,9 @@ main [id], footer[id] { scroll-margin-top: calc(var(--header-offset) + 1rem); }
   .faq-grid h2 { max-width: 9ch; }
   .footer-main { grid-template-columns: 1.55fr .8fr 1fr; gap: 2rem; padding-top: 3.5rem; }
   .footer-brand { grid-column: auto; }
-  .footer-bottom { padding-bottom: 1rem; }
+  .footer-bottom { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); padding-bottom: 1rem; }
+  .footer-copyright, .footer-credit { grid-column: 2; }
+  .footer-privacy { grid-column: 3; grid-row: 1; padding-inline-end: 3rem; }
 }
 
 @media (min-width: 1100px) {
@@ -501,7 +507,10 @@ main [id], footer[id] { scroll-margin-top: calc(var(--header-offset) + 1rem); }
 .insurers { padding-block: 1.5rem; background: #1c1916; color: #fff8ec; overflow: clip; }
 .insurers-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
 .insurers h2 { font: 500 .9375rem/1.5 var(--body); letter-spacing: 0; }
-.insurers-pause { min-height: 2.75rem; font-size: .875rem; }
+.insurers-pause { color: inherit; }
+.insurers-pause:hover { background: rgb(255 255 255 / .08); }
+.insurers-play-icon, .insurers-pause[aria-pressed="true"] .insurers-pause-icon { display: none; }
+.insurers-pause[aria-pressed="true"] .insurers-play-icon { display: block; }
 .insurer-window { margin-top: 1rem; overflow-x: auto; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .insurer-track { display: flex; width: max-content; }
 .insurer-group { display: flex; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding: 0 clamp(2rem, 5vw, 5rem) 0 0; list-style: none; }
